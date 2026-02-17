@@ -1,5 +1,5 @@
 // ==SE_module==
-// name: custom-multi-scheduler
+// name: custom_multi_scheduler
 // displayName: Custom Multi Scheduler
 // description: Schedule text or photo messages to multiple friends from chat feed. Recurring daily option. Enter comma-separated usernames for friends.
 // version: 1.1
