@@ -1,8 +1,8 @@
 // ==SE_module==
 // name: custom_multi_scheduler
 // displayName: Custom Multi Scheduler
-// description: Schedule text or photo messages to multiple friends from chat feed. Recurring daily option. Enter comma-separated usernames for friends.
-// version: 1.1
+// description: Schedule text or photo messages to multiple friends from chat feed. Recurring daily option. Enter comma-separated usernames for friends. Button now in three dots menu.
+// version: 1.2
 // author: Grok-assisted
 // minSEVersion: Versions after 20/08/24
 // credits: rhunk & bocajthomas & ΞTΞRNAL
@@ -18,7 +18,7 @@ var events = require("events");
 
 var hasShownWelcome = "hasShownWelcome_custom_multi_scheduler";
 if (!config.getBoolean(hasShownWelcome, false)) {
-    longToast("Custom Multi Scheduler installed! Look for Scheduler button in chat feed.");
+    longToast("Custom Multi Scheduler v1.2 installed! Scheduler now in three dots menu on chat feed.");
     config.setBoolean(hasShownWelcome, true, true);
     config.save();
 }
@@ -68,16 +68,14 @@ function checkAndExecute() {
 }
 setInterval(checkAndExecute, 60000); // Check every minute
 
-// UI in friend feed toolbox (chat feed screen)
-im.create("friendFeedToolbox", function(builder, args) {
-    builder.row(function(rowBuilder) {
-        rowBuilder.button("Scheduler", function() {
-            openFriendSelector();
-        });
+// Add to three dots / overflow menu on friend feed / chat list
+im.create("friendFeedOverflowMenu", function(builder, args) {
+    builder.menuItem("Scheduler", function() {
+        openFriendSelector();
     });
 });
 
-// Dialogs
+// Dialogs remain the same (friend selector, content, schedule)
 function openFriendSelector() {
     var friendsStr = "";
     im.create("friendSelectorDialog", function(builder) {
